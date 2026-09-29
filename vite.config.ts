@@ -1,7 +1,7 @@
 // vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import tanstackRouter from "@tanstack/router-plugin/vite"
+import tanstackRouter from "@tanstack/router-plugin/vite";
 import path from "path";
 
 export default defineConfig({
@@ -10,11 +10,11 @@ export default defineConfig({
       target: "react",
       autoCodeSplitting: true,
     }),
-    react()
+    react(),
   ],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   server: {
@@ -24,7 +24,7 @@ export default defineConfig({
         target: "https://api.spendly.ir",
         changeOrigin: true,
         secure: true,
-        rewrite: (path) => path.replace(/^\/api/, "/v1"),
+        rewrite: (path) => path.replace(/^\/api/, ""),
       },
     },
   },
