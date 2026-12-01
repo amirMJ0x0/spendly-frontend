@@ -51,12 +51,12 @@ export const authApi = {
   },
 
   getMe: async () => {
-    const { data } = await apiClient.get<UserProfile>("v1/auth/me/");
+    const { data } = await apiClient.get<UserProfile>("auth/me/");
     return data;
   },
 
   logout: async () => {
-    const { data } = await apiClient.post<LogoutResponse>("v1/auth/logout/");
+    const { data } = await apiClient.post<LogoutResponse>("auth/logout/");
     return data;
   },
 };

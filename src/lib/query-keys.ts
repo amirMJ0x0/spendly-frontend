@@ -1,0 +1,65 @@
+export interface TransactionsFilterParams {
+  account?: number;
+  category?: number;
+  type?: "INCOME" | "EXPENSE";
+  date_from?: string;
+  date_to?: string;
+}
+
+export interface DateRangeParams {
+  date_from: string;
+  date_to: string;
+}
+
+export const queryKeys = {
+  user: {
+    all: ["user"] as const,
+    me: () => [...queryKeys.user.all, "me"] as const,
+  },
+  accounts: {
+    all: ["accounts"] as const,
+    list: () => [...queryKeys.accounts.all, "list"] as const,
+    detail: (id: number) => [...queryKeys.accounts.all, "detail", id] as const,
+  },
+  categories: {
+    all: ["categories"] as const,
+    list: (type?: "INCOME" | "EXPENSE") =>
+      [...queryKeys.categories.all, "list", { type }] as const,
+    detail: (id: number) => [...queryKeys.categories.all, "detail", id] as const,
+  },
+  transactions: {
+    all: ["transactions"] as const,
+    list: (filters?: TransactionsFilterParams) =>
+      [...queryKeys.transactions.all, "list", filters ?? {}] as const,
+    detail: (id: number) =>
+      [...queryKeys.transactions.all, "detail", id] as const,
+  },
+  budgets: {
+    all: ["budgets"] as const,
+    list: () => [...queryKeys.budgets.all, "list"] as const,
+    detail: (id: number) => [...queryKeys.budgets.all, "detail", id] as const,
+    progress: (id: number) =>
+      [...queryKeys.budgets.all, "progress", id] as const,
+  },
+  reports: {
+    all: ["reports"] as const,
+    summary: (params: DateRangeParams) =>
+      [...queryKeys.reports.all, "summary", params] as const,
+    byCategory: (params: DateRangeParams) =>
+      [...queryKeys.reports.all, "by-category", params] as const,
+    cashflow: (params: DateRangeParams) =>
+      [...queryKeys.reports.all, "cashflow", params] as const,
+    accountBalances: (includeInactive?: boolean) =>
+      [
+        ...queryKeys.reports.all,
+        "account-balances",
+        { includeInactive: Boolean(includeInactive) },
+      ] as const,
+  },
+  notifications: {
+    all: ["notifications"] as const,
+    list: () => [...queryKeys.notifications.all, "list"] as const,
+    unreadCount: () =>
+      [...queryKeys.notifications.all, "unread-count"] as const,
+  },
+} as const;
