@@ -13,12 +13,12 @@ import type {
 
 export const authApi = {
   guestLogin: async () => {
-    const { data } = await apiClient.post<GuestLoginResponse>("v1/auth/guest/");
+    const { data } = await apiClient.post<GuestLoginResponse>("auth/guest/");
     return data;
   },
   requestOTP: async (payload: RequestOTPPayload) => {
     const { data } = await apiClient.post<RequestOTPResponse>(
-      "v1/auth/otp/request/",
+      "auth/otp/request/",
       payload,
     );
     return data;
@@ -26,7 +26,7 @@ export const authApi = {
 
   verifyOTP: async (payload: VerifyOTPPayload) => {
     const { data } = await apiClient.post<VerifyOTPResponse>(
-      "v1/auth/otp/verify/",
+      "auth/otp/verify/",
       payload,
     );
     return data;
