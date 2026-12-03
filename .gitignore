@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# graphify (derived AST cache; reproducible with `graphify update .`)
+graphify-out/cache/
