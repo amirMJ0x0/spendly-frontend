@@ -1,9 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
+import { CategoriesPage } from "@/features/categories";
 
-export const Route = createFileRoute('/_authenticated/categories')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
-  return <div>Hello "/_authenticated/categories"!</div>
-}
+export const Route = createFileRoute("/_authenticated/categories")({
+  component: CategoriesPage,
+});

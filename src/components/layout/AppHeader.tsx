@@ -13,7 +13,7 @@ import {
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Bell, ChevronDown, CreditCard, LogOut, Settings } from "lucide-react";
 import { NAV_ITEMS } from "./navigation";
-import type { CurrentUser } from "./types";
+import type { CurrentUser } from "@/features/auth/types";
 
 interface AppHeaderProps {
   currentPath: string;

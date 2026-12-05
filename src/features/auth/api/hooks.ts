@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/query-keys";
 import { authApi } from "./index";
 import type {
   RequestOTPPayload,
@@ -7,21 +8,18 @@ import type {
   VerifyOTPResponse,
   CompleteRegistrationPayload,
   CompleteRegistrationResponse,
-  UserProfile,
+  CurrentUser,
   GuestLoginResponse,
+  LogoutResponse,
 } from "../types";
-
-export const AUTH_KEYS = {
-  user: ["auth", "me"] as const,
-};
 
 // ─────────────────────────────────────────────
 // Queries
 // ─────────────────────────────────────────────
 
 export const useUser = () => {
-  return useQuery<UserProfile>({
-    queryKey: AUTH_KEYS.user,
+  return useQuery<CurrentUser>({
+    queryKey: queryKeys.user.me(),
     queryFn: authApi.getMe,
     retry: false,
     staleTime: 1000 * 60 * 5, // 5 minutes
@@ -52,7 +50,7 @@ export const useVerifyOTP = () => {
     onSuccess: (data) => {
       // Existing user logged in → invalidate cached user data
       if (!data.is_new_user) {
-        queryClient.invalidateQueries({ queryKey: AUTH_KEYS.user });
+        queryClient.invalidateQueries({ queryKey: queryKeys.user.me() });
       }
     },
   });
@@ -68,7 +66,7 @@ export const useCompleteRegistration = () => {
   >({
     mutationFn: authApi.completeRegistration,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: AUTH_KEYS.user });
+      queryClient.invalidateQueries({ queryKey: queryKeys.user.me() });
     },
   });
 };
@@ -76,10 +74,10 @@ export const useCompleteRegistration = () => {
 export const useLogout = () => {
   const queryClient = useQueryClient();
 
-  return useMutation({
+  return useMutation<LogoutResponse, Error, void>({
     mutationFn: authApi.logout,
     onSuccess: () => {
-      queryClient.setQueryData(AUTH_KEYS.user, null);
+      queryClient.clear();
     },
   });
 };

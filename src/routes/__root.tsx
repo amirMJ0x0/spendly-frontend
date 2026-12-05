@@ -26,7 +26,7 @@ const theme = createTheme({
 export const Route = createRootRouteWithContext<RouterContext>()({
   component: () => (
     <DirectionProvider initialDirection="rtl">
-      <MantineProvider theme={theme} defaultColorScheme="dark">
+      <MantineProvider theme={theme} defaultColorScheme="light">
         <Notifications position="top-right" />
         <main
           style={{

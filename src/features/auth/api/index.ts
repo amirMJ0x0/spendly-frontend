@@ -6,7 +6,7 @@ import type {
   VerifyOTPResponse,
   CompleteRegistrationPayload,
   CompleteRegistrationResponse,
-  UserProfile,
+  CurrentUser,
   LogoutResponse,
   GuestLoginResponse,
 } from "../types";
@@ -43,7 +43,7 @@ export const authApi = {
     if (profile_picture) formData.append("profile_picture", profile_picture);
 
     const { data } = await apiClient.post<CompleteRegistrationResponse>(
-      "v1/auth/registration/complete/",
+      "auth/registration/complete/",
       formData,
       { headers: { "Content-Type": "multipart/form-data" } },
     );
@@ -51,7 +51,7 @@ export const authApi = {
   },
 
   getMe: async () => {
-    const { data } = await apiClient.get<UserProfile>("auth/me/");
+    const { data } = await apiClient.get<CurrentUser>("auth/me/");
     return data;
   },
 

@@ -2,7 +2,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import { redirect } from "@tanstack/react-router";
 import { apiClient } from "@/lib/axios";
 import { queryKeys } from "@/lib/query-keys";
-import type { CurrentUser } from "@/components/layout/types";
+import type { CurrentUser } from "../types";
 
 export async function fetchCurrentUser(): Promise<CurrentUser> {
   const { data } = await apiClient.get<CurrentUser>("auth/me/");
