@@ -1,0 +1,16 @@
+{
+  "0": "Route Tree & Routing",
+  "1": "Auth UI & Forms",
+  "2": "App Shell & Navigation",
+  "4": "Mantine UI Dependencies",
+  "5": "TS App Compiler Config",
+  "7": "TS Node Compiler Config",
+  "8": "Build Dev Dependencies",
+  "9": "Vite Build Tooling",
+  "12": "Graphify Agent Workflow",
+  "14": "Package Scripts",
+  "15": "TS Config Root",
+  "16": "Auth Token Storage",
+  "17": "React Compiler Note",
+  "19": "Vite Type Declarations"
+}

@@ -6,19 +6,19 @@ import type {
   VerifyOTPResponse,
   CompleteRegistrationPayload,
   CompleteRegistrationResponse,
-  UserProfile,
+  CurrentUser,
   LogoutResponse,
   GuestLoginResponse,
 } from "../types";
 
 export const authApi = {
   guestLogin: async () => {
-    const { data } = await apiClient.post<GuestLoginResponse>("v1/auth/guest/");
+    const { data } = await apiClient.post<GuestLoginResponse>("auth/guest/");
     return data;
   },
   requestOTP: async (payload: RequestOTPPayload) => {
     const { data } = await apiClient.post<RequestOTPResponse>(
-      "v1/auth/otp/request/",
+      "auth/otp/request/",
       payload,
     );
     return data;
@@ -26,7 +26,7 @@ export const authApi = {
 
   verifyOTP: async (payload: VerifyOTPPayload) => {
     const { data } = await apiClient.post<VerifyOTPResponse>(
-      "v1/auth/otp/verify/",
+      "auth/otp/verify/",
       payload,
     );
     return data;
@@ -43,7 +43,7 @@ export const authApi = {
     if (profile_picture) formData.append("profile_picture", profile_picture);
 
     const { data } = await apiClient.post<CompleteRegistrationResponse>(
-      "v1/auth/registration/complete/",
+      "auth/registration/complete/",
       formData,
       { headers: { "Content-Type": "multipart/form-data" } },
     );
@@ -51,12 +51,12 @@ export const authApi = {
   },
 
   getMe: async () => {
-    const { data } = await apiClient.get<UserProfile>("v1/auth/me/");
+    const { data } = await apiClient.get<CurrentUser>("auth/me/");
     return data;
   },
 
   logout: async () => {
-    const { data } = await apiClient.post<LogoutResponse>("v1/auth/logout/");
+    const { data } = await apiClient.post<LogoutResponse>("auth/logout/");
     return data;
   },
 };

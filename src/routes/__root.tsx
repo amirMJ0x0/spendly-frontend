@@ -1,5 +1,6 @@
-import { createRootRoute, Outlet } from "@tanstack/react-router";
+import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import type { QueryClient } from "@tanstack/react-query";
 import {
   DirectionProvider,
   MantineProvider,
@@ -11,6 +12,10 @@ import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import "@fontsource-variable/vazirmatn";
 
+export interface RouterContext {
+  queryClient: QueryClient;
+}
+
 const theme = createTheme({
   fontFamily: "Vazirmatn Variable, sans-serif",
   headings: {
@@ -18,10 +23,10 @@ const theme = createTheme({
   },
 });
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<RouterContext>()({
   component: () => (
     <DirectionProvider initialDirection="rtl">
-      <MantineProvider theme={theme} defaultColorScheme="dark">
+      <MantineProvider theme={theme} defaultColorScheme="light">
         <Notifications position="top-right" />
         <main
           style={{

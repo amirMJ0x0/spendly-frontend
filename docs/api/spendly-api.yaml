@@ -1,0 +1,1630 @@
+openapi: 3.0.3
+info:
+  title: Spendly API
+  version: 1.0.0
+  description: Spendly Backend API Documentation with Dual JWT Support (Header & Cookie)
+paths:
+  /v1/accounts/:
+    get:
+      operationId: accounts_list
+      summary: فهرست حساب‌های فعال
+      tags:
+      - Accounts
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+          description: ''
+    post:
+      operationId: accounts_create
+      summary: ایجاد حساب
+      tags:
+      - Accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AccountRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AccountRequest'
+        required: true
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+  /v1/accounts/{id}/:
+    get:
+      operationId: accounts_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Accounts
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+    patch:
+      operationId: accounts_partial_update
+      summary: ویرایش حساب
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAccountRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAccountRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAccountRequest'
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+    delete:
+      operationId: accounts_destroy
+      summary: غیرفعال‌سازی حساب
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Accounts
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '204':
+          description: حساب غیرفعال شد.
+  /v1/auth/guest/:
+    post:
+      operationId: auth_guest_create
+      description: ایجاد حساب کاربری موقت بدون نیاز به ورودی و صدور توکن‌های احراز
+        هویت.
+      summary: ورود سریع کاربر مهمان
+      tags:
+      - Auth
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      - {}
+      responses:
+        '201':
+          description: ورود کاربر مهمان با موفقیت انجام شد.
+  /v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      summary: خروج از حساب
+      tags:
+      - Auth
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          description: No response body
+  /v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      summary: کاربر فعلی
+      tags:
+      - Auth
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+          description: ''
+    patch:
+      operationId: auth_me_partial_update
+      summary: کاربر فعلی
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCurrentUserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCurrentUserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCurrentUserRequest'
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+          description: ''
+  /v1/auth/me/profile-image/:
+    patch:
+      operationId: auth_me_profile_image_partial_update
+      summary: تصویر پروفایل کاربر فعلی
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileImageRequest'
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileImage'
+          description: ''
+    delete:
+      operationId: auth_me_profile_image_destroy
+      summary: تصویر پروفایل کاربر فعلی
+      tags:
+      - Auth
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '204':
+          description: No response body
+  /v1/auth/otp/request/:
+    post:
+      operationId: auth_otp_request_create
+      description: تولید کد تایید و ذخیره آن در Redis به مدت ۵ دقیقه جهت ارسال به
+        ایمیل کاربر.
+      summary: درخواست کد یک‌بار مصرف (OTP)
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestOTPRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RequestOTPRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RequestOTPRequest'
+        required: true
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      - {}
+      responses:
+        '200':
+          description: کد تایید با موفقیت ارسال شد.
+        '400':
+          description: فرمت ایمیل نامعتبر است.
+  /v1/auth/otp/verify/:
+    post:
+      operationId: auth_otp_verify_create
+      description: اعتبارسنجی کد OTP و ورود کاربر موجود؛ برای ایمیل جدید یک توکن کوتاه‌عمر
+        تکمیل ثبت‌نام برمی‌گرداند.
+      summary: تایید کد OTP و ورود/ثبت‌نام
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOTPRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOTPRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOTPRequest'
+        required: true
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      - {}
+      responses:
+        '200':
+          description: اعتبارسنجی موفقیت‌آمیز بود.
+        '400':
+          description: کد وارد شده نامعتبر یا منقضی شده است.
+  /v1/auth/registration/complete/:
+    post:
+      operationId: auth_registration_complete_create
+      description: با توکن کوتاه‌عمر حاصل از تایید OTP، حساب را ایجاد کرده و Access
+        و Refresh Token را هم در Body و هم در HttpOnly Cookie ست می‌کند.
+      summary: تکمیل ثبت‌نام با ایمیل تاییدشده
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CompleteRegistrationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CompleteRegistrationRequest'
+        required: true
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      - {}
+      responses:
+        '201':
+          description: حساب با موفقیت ساخته شد.
+        '400':
+          description: توکن ثبت‌نام نامعتبر است یا اطلاعات فرم صحیح نیست.
+  /v1/auth/token/refresh/:
+    post:
+      operationId: auth_token_refresh_create
+      description: توکن Refresh را از Body یا Cookie دریافت کرده و توکن جدید ست می‌کند.
+      summary: تمدید توکن (Refresh Token)
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /v1/budgets/:
+    get:
+      operationId: budgets_list
+      summary: فهرست بودجه‌ها
+      tags:
+      - Budgets
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Budget'
+          description: ''
+    post:
+      operationId: budgets_create
+      summary: ایجاد بودجه
+      tags:
+      - Budgets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BudgetRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BudgetRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BudgetRequest'
+        required: true
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+          description: ''
+  /v1/budgets/{id}/:
+    get:
+      operationId: budgets_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Budgets
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+          description: ''
+    patch:
+      operationId: budgets_partial_update
+      summary: ویرایش بودجه
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Budgets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBudgetRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBudgetRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBudgetRequest'
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+          description: ''
+    delete:
+      operationId: budgets_destroy
+      summary: حذف بودجه
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Budgets
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '204':
+          description: بودجه حذف شد.
+  /v1/budgets/{id}/progress/:
+    get:
+      operationId: budgets_progress_retrieve
+      summary: پیشرفت بودجه
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Budgets
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BudgetProgress'
+          description: ''
+  /v1/categories/:
+    get:
+      operationId: categories_list
+      summary: فهرست دسته‌بندی‌های فعال
+      parameters:
+      - in: query
+        name: type
+        schema:
+          type: string
+          enum:
+          - EXPENSE
+          - INCOME
+      tags:
+      - Categories
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+          description: ''
+    post:
+      operationId: categories_create
+      summary: ایجاد دسته‌بندی
+      tags:
+      - Categories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+        required: true
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+  /v1/categories/{id}/:
+    get:
+      operationId: categories_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Categories
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    patch:
+      operationId: categories_partial_update
+      summary: ویرایش دسته‌بندی
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Categories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryRequest'
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    delete:
+      operationId: categories_destroy
+      summary: غیرفعال‌سازی دسته‌بندی
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Categories
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '204':
+          description: دسته‌بندی غیرفعال شد.
+  /v1/notifications/:
+    get:
+      operationId: notifications_list
+      summary: فهرست اعلان‌ها
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: یک شماره صفحه‌ در مجموعه نتایج صفحه‌بندی شده.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: تعداد نتایج برای نمایش در هر صفحه.
+        schema:
+          type: integer
+      tags:
+      - Notifications
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
+  /v1/notifications/{id}/mark-read/:
+    post:
+      operationId: notifications_mark_read_create
+      summary: خوانده‌شده کردن اعلان
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Notifications
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+  /v1/notifications/mark-all-read/:
+    post:
+      operationId: notifications_mark_all_read_create
+      summary: خوانده‌شده کردن همه اعلان‌ها
+      tags:
+      - Notifications
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationUpdatedCount'
+          description: ''
+  /v1/notifications/unread-count/:
+    get:
+      operationId: notifications_unread_count_retrieve
+      summary: تعداد اعلان‌های خوانده‌نشده
+      tags:
+      - Notifications
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationUnreadCount'
+          description: ''
+  /v1/reports/account-balances/:
+    get:
+      operationId: reports_account_balances_retrieve
+      summary: موجودی فعلی حساب‌ها
+      parameters:
+      - in: query
+        name: include_inactive
+        schema:
+          type: boolean
+      tags:
+      - Reports
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountBalancesReport'
+          description: ''
+  /v1/reports/by-category/:
+    get:
+      operationId: reports_by_category_retrieve
+      summary: گزارش دسته‌بندی‌ها
+      parameters:
+      - in: query
+        name: date_from
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: date_to
+        schema:
+          type: string
+        required: true
+      tags:
+      - Reports
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryReport'
+          description: ''
+  /v1/reports/cashflow/:
+    get:
+      operationId: reports_cashflow_retrieve
+      summary: جریان نقدی روزانه
+      parameters:
+      - in: query
+        name: date_from
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: date_to
+        schema:
+          type: string
+        required: true
+      tags:
+      - Reports
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CashflowReport'
+          description: ''
+  /v1/reports/summary/:
+    get:
+      operationId: reports_summary_retrieve
+      summary: خلاصه درآمد و هزینه
+      parameters:
+      - in: query
+        name: date_from
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: date_to
+        schema:
+          type: string
+        required: true
+      tags:
+      - Reports
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SummaryReport'
+          description: ''
+  /v1/transactions/:
+    get:
+      operationId: transactions_list
+      summary: فهرست تراکنش‌های فعال
+      parameters:
+      - in: query
+        name: account
+        schema:
+          type: integer
+      - in: query
+        name: category
+        schema:
+          type: integer
+      - in: query
+        name: date_from
+        schema:
+          type: string
+      - in: query
+        name: date_to
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: یک شماره صفحه‌ در مجموعه نتایج صفحه‌بندی شده.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: تعداد نتایج برای نمایش در هر صفحه.
+        schema:
+          type: integer
+      - in: query
+        name: type
+        schema:
+          type: string
+          enum:
+          - EXPENSE
+          - INCOME
+      tags:
+      - Transactions
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTransactionList'
+          description: ''
+    post:
+      operationId: transactions_create
+      summary: ایجاد تراکنش
+      tags:
+      - Transactions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+        required: true
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+          description: ''
+  /v1/transactions/{id}/:
+    get:
+      operationId: transactions_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Transactions
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+          description: ''
+    patch:
+      operationId: transactions_partial_update
+      summary: ویرایش تراکنش
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Transactions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTransactionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTransactionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTransactionRequest'
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+          description: ''
+    delete:
+      operationId: transactions_destroy
+      summary: حذف نرم تراکنش
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Transactions
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '204':
+          description: حذف شد.
+  /v1/transactions/{id}/restore/:
+    post:
+      operationId: transactions_restore_create
+      summary: بازیابی تراکنش حذف‌شده
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Transactions
+      security:
+      - jwt_auth: []
+      - cookie_auth: []
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    Account:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        initial_balance:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        balance:
+          type: integer
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        is_default:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - balance
+      - created_at
+      - id
+      - is_active
+      - name
+      - updated_at
+    AccountBalanceReportRow:
+      type: object
+      properties:
+        account_id:
+          type: integer
+        name:
+          type: string
+        balance:
+          type: integer
+      required:
+      - account_id
+      - balance
+      - name
+    AccountBalancesReport:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountBalanceReportRow'
+      required:
+      - results
+    AccountRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        initial_balance:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        is_default:
+          type: boolean
+      required:
+      - name
+    Budget:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        category:
+          type: integer
+          nullable: true
+        amount:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        month:
+          type: string
+          format: date
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - created_at
+      - id
+      - month
+      - updated_at
+    BudgetProgress:
+      type: object
+      properties:
+        spent:
+          type: integer
+        remaining:
+          type: integer
+        utilization_percent:
+          type: number
+          format: double
+      required:
+      - remaining
+      - spent
+      - utilization_percent
+    BudgetRequest:
+      type: object
+      properties:
+        category:
+          type: integer
+          nullable: true
+        amount:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        month:
+          type: string
+          format: date
+      required:
+      - amount
+      - month
+    CashflowReport:
+      type: object
+      properties:
+        date_from:
+          type: string
+          format: date
+        date_to:
+          type: string
+          format: date
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CashflowReportRow'
+      required:
+      - date_from
+      - date_to
+      - results
+    CashflowReportRow:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        income:
+          type: integer
+        expense:
+          type: integer
+        net:
+          type: integer
+      required:
+      - date
+      - expense
+      - income
+      - net
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        type:
+          $ref: '#/components/schemas/Type1edEnum'
+        color:
+          type: string
+          maxLength: 7
+        is_active:
+          type: boolean
+          readOnly: true
+        is_system:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - is_active
+      - is_system
+      - name
+      - slug
+      - type
+      - updated_at
+    CategoryReport:
+      type: object
+      properties:
+        date_from:
+          type: string
+          format: date
+        date_to:
+          type: string
+          format: date
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryReportRow'
+      required:
+      - date_from
+      - date_to
+      - results
+    CategoryReportRow:
+      type: object
+      properties:
+        type:
+          $ref: '#/components/schemas/CategoryReportRowTypeEnum'
+        category_id:
+          type: integer
+          nullable: true
+        category_name:
+          type: string
+        total:
+          type: integer
+      required:
+      - category_id
+      - category_name
+      - total
+      - type
+    CategoryReportRowTypeEnum:
+      enum:
+      - INCOME
+      - EXPENSE
+      type: string
+      description: |-
+        * `INCOME` - INCOME
+        * `EXPENSE` - EXPENSE
+    CategoryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        type:
+          $ref: '#/components/schemas/Type1edEnum'
+        color:
+          type: string
+          minLength: 1
+          maxLength: 7
+      required:
+      - name
+      - type
+    CompleteRegistrationRequest:
+      type: object
+      properties:
+        registration_ticket:
+          type: string
+          writeOnly: true
+          minLength: 1
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        profile_picture:
+          type: string
+          format: binary
+          nullable: true
+      required:
+      - full_name
+      - registration_ticket
+    CurrentUser:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+          nullable: true
+        full_name:
+          type: string
+          nullable: true
+          maxLength: 100
+        profile_picture:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+        is_guest:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - id
+      - is_guest
+      - profile_picture
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        type:
+          allOf:
+          - $ref: '#/components/schemas/NotificationTypeEnum'
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        body:
+          type: string
+          readOnly: true
+        is_read:
+          type: boolean
+          readOnly: true
+        meta:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - body
+      - created_at
+      - id
+      - is_read
+      - meta
+      - title
+      - type
+    NotificationTypeEnum:
+      enum:
+      - BUDGET_WARNING
+      - BUDGET_EXCEEDED
+      - MONTHLY_REPORT
+      - REMINDER
+      type: string
+      description: |-
+        * `BUDGET_WARNING` - هشدار بودجه
+        * `BUDGET_EXCEEDED` - تجاوز از بودجه
+        * `MONTHLY_REPORT` - گزارش ماهانه
+        * `REMINDER` - یادآوری
+    NotificationUnreadCount:
+      type: object
+      properties:
+        unread_count:
+          type: integer
+          readOnly: true
+      required:
+      - unread_count
+    NotificationUpdatedCount:
+      type: object
+      properties:
+        updated:
+          type: integer
+          readOnly: true
+      required:
+      - updated
+    PaginatedNotificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+    PaginatedTransactionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'
+    PatchedAccountRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        initial_balance:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        is_default:
+          type: boolean
+    PatchedBudgetRequest:
+      type: object
+      properties:
+        category:
+          type: integer
+          nullable: true
+        amount:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        month:
+          type: string
+          format: date
+    PatchedCategoryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        type:
+          $ref: '#/components/schemas/Type1edEnum'
+        color:
+          type: string
+          minLength: 1
+          maxLength: 7
+    PatchedCurrentUserRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          nullable: true
+          maxLength: 100
+    PatchedProfileImageRequest:
+      type: object
+      properties:
+        profile_picture:
+          type: string
+          format: binary
+          nullable: true
+    PatchedTransactionRequest:
+      type: object
+      properties:
+        account:
+          type: integer
+        category:
+          type: integer
+        amount:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        type:
+          $ref: '#/components/schemas/Type1edEnum'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+        transaction_date:
+          type: string
+          format: date
+    ProfileImage:
+      type: object
+      properties:
+        profile_picture:
+          type: string
+          format: uri
+          nullable: true
+    RequestOTPRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+      required:
+      - email
+    SummaryReport:
+      type: object
+      properties:
+        date_from:
+          type: string
+          format: date
+        date_to:
+          type: string
+          format: date
+        income:
+          type: integer
+        expense:
+          type: integer
+        net:
+          type: integer
+      required:
+      - date_from
+      - date_to
+      - expense
+      - income
+      - net
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+      required:
+      - refresh
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        account:
+          type: integer
+        category:
+          type: integer
+        amount:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        type:
+          $ref: '#/components/schemas/Type1edEnum'
+        title:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        transaction_date:
+          type: string
+          format: date
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        account_balance:
+          type: integer
+          readOnly: true
+      required:
+      - account
+      - account_balance
+      - amount
+      - category
+      - created_at
+      - id
+      - title
+      - transaction_date
+      - type
+      - updated_at
+    TransactionRequest:
+      type: object
+      properties:
+        account:
+          type: integer
+        category:
+          type: integer
+        amount:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        type:
+          $ref: '#/components/schemas/Type1edEnum'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+        transaction_date:
+          type: string
+          format: date
+      required:
+      - account
+      - amount
+      - category
+      - title
+      - transaction_date
+      - type
+    Type1edEnum:
+      enum:
+      - INCOME
+      - EXPENSE
+      type: string
+      description: |-
+        * `INCOME` - درآمد
+        * `EXPENSE` - هزینه
+    VerifyOTPRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        code:
+          type: string
+          minLength: 6
+          maxLength: 6
+      required:
+      - code
+      - email
+  securitySchemes:
+    cookie_auth:
+      type: apiKey
+      in: cookie
+      name: access_token
+      description: HttpOnly Cookie named access_token
+    jwt_auth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'Enter JWT Bearer token in format: Bearer <token>'
+servers:
+- url: https://api.spendly.ir
+  description: Production Server
+- url: http://localhost:8000
+  description: Local Development

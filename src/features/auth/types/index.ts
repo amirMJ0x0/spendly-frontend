@@ -7,9 +7,10 @@ export interface AuthTokens {
   refresh: string;
 }
 
-export interface UserProfile {
+/** کاربر فعلی؛ تنها منبع این نوع در کل پروژه */
+export interface CurrentUser {
   id: number;
-  email: string;
+  email: string | null;
   full_name: string | null;
   profile_picture: string | null;
   is_guest: boolean;
@@ -77,7 +78,7 @@ export interface CompleteRegistrationPayload {
 export interface CompleteRegistrationResponse {
   message: string;
   tokens: AuthTokens;
-  user: UserProfile;
+  user: CurrentUser;
 }
 
 // ─────────────────────────────────────────────
