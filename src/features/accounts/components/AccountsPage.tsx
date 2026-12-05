@@ -182,7 +182,7 @@ export function AccountsPage() {
         opened={Boolean(deactivatingAccount)}
         onClose={() => setDeactivatingAccount(null)}
         title="غیرفعال‌سازی حساب"
-        description="حساب از فهرست حذف می‌شود و امکان بازگردانی آن وجود ندارد. تراکنش‌های ثبت‌شده حفظ می‌شوند."
+        description="حساب از فهرست حذف می‌شود و امکان بازگردانی آن وجود ندارد. تراکنش‌های ثبت‌شده حفظ می‌شوند. اگر این حساب پیش‌فرض باشد، نشان «پیش‌فرض» به یک حساب دیگر منتقل می‌شود."
         confirmLabel="غیرفعال‌سازی"
         onConfirm={handleDeactivate}
       />
