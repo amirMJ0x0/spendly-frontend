@@ -68,7 +68,7 @@ export function AppHeader({
         {/* ناوبری اصلی دسکتاپ */}
         <nav
           aria-label="ناوبری اصلی"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
