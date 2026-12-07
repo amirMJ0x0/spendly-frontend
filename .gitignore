@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Vite env overrides (.env holds non-secret dev defaults and stays tracked)
+.env.local
+.env.*.local
+
+# Local tooling state
+.tanstack/
+.freebuff/
+.cloud-attachments/
+.claude/settings.local.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
