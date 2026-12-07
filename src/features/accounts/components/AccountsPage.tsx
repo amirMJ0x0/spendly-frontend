@@ -139,7 +139,7 @@ export function AccountsPage() {
                 <Text fz={26} fw={800} className="text-slate-900">
                   {formatCurrency(totalBalance)}{" "}
                   <Text span size="sm" fw={500} c="dimmed">
-                    ریال
+                    تومان
                   </Text>
                 </Text>
               </div>

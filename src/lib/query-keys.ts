@@ -4,6 +4,9 @@ export interface TransactionsFilterParams {
   type?: "INCOME" | "EXPENSE";
   date_from?: string;
   date_to?: string;
+  search?: string;
+  page?: number;
+  page_size?: number;
 }
 
 export interface DateRangeParams {

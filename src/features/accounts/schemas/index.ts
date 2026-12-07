@@ -8,7 +8,7 @@ export const accountSchema = z.object({
     .max(100, "نام حساب نمی‌تواند بیشتر از ۱۰۰ کاراکتر باشد"),
   initial_balance: z
     .number()
-    .int("مبلغ باید عدد صحیح (ریال) باشد")
+    .int("مبلغ باید عدد صحیح (تومان) باشد")
     .min(-Number.MAX_SAFE_INTEGER, "مبلغ بیش از حد بزرگ است")
     .max(Number.MAX_SAFE_INTEGER, "مبلغ بیش از حد بزرگ است")
     .optional(),

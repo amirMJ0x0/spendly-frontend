@@ -115,7 +115,7 @@ export function AccountFormModal({
             name="initial_balance"
             render={({ field, fieldState }) => (
               <NumberInput
-                label="موجودی اولیه (ریال)"
+                label="موجودی اولیه (تومان)"
                 placeholder="مثلاً ۵۰۰٬۰۰۰"
                 thousandSeparator=","
                 allowDecimal={false}

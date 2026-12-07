@@ -47,7 +47,7 @@ export function AccountCard({
                 )}
               </Group>
               <Text size="xs" c="dimmed" mt={2}>
-                موجودی اولیه: {formatCurrency(account.initial_balance)} ریال
+                موجودی اولیه: {formatCurrency(account.initial_balance)} تومان
               </Text>
             </div>
           </Group>
@@ -100,7 +100,7 @@ export function AccountCard({
           >
             {formatCurrency(account.balance)}{" "}
             <Text span size="sm" fw={500} c="dimmed">
-              ریال
+              تومان
             </Text>
           </Text>
         </div>
