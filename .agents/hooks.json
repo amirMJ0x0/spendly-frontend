@@ -1,0 +1,40 @@
+{
+  "graphify-orient": {
+    "PostToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{ python3 hooks/graphify-guard.py || echo \"graphify-guard exited $?\" >&2; } 2>>hooks/graphify-guard.log; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "graphify-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{ python3 hooks/graphify-guard.py || echo \"graphify-guard exited $?\" >&2; } 2>>hooks/graphify-guard.log; exit 0",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{ python3 hooks/graphify-guard.py || echo \"graphify-guard exited $?\" >&2; } 2>>hooks/graphify-guard.log; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
