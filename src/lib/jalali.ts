@@ -159,6 +159,41 @@ export function formatJalaliMonthLabel(year: number, month: number): string {
   return `${JALALI_MONTHS[month - 1]} ${toPersianDigits(year)}`;
 }
 
+export interface JalaliMonth {
+  year: number;
+  month: number; // 1-12
+}
+
+/** The Jalali month that contains `base` (defaults to today). */
+export function currentJalaliMonth(base: string = todayIso()): JalaliMonth {
+  const parts = toJalaliDate(base);
+  return parts ? { year: parts.year, month: parts.month } : { year: 1400, month: 1 };
+}
+
+/** Step a month forward or backward, rolling the year over. */
+export function shiftJalaliMonth(
+  { year, month }: JalaliMonth,
+  delta: number,
+): JalaliMonth {
+  const total = year * 12 + (month - 1) + delta;
+  return { year: Math.floor(total / 12), month: (total % 12) + 1 };
+}
+
+/** Gregorian first and last day of a Jalali month, as the API expects them. */
+export function jalaliMonthRange({ year, month }: JalaliMonth): {
+  date_from: string;
+  date_to: string;
+} {
+  return {
+    date_from: fromJalaliDate({ year, month, day: 1 }),
+    date_to: fromJalaliDate({
+      year,
+      month,
+      day: jalaliMonthLength(year, month),
+    }),
+  };
+}
+
 /** Friday is the weekly holiday in Iran. */
 export function isJalaliWeekend(iso: string): boolean {
   return dayjs(iso).day() === 5;

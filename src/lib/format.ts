@@ -25,6 +25,18 @@ export function formatCurrency(
 }
 
 /**
+ * مبلغ کوتاه‌شده برای محور نمودارها (مثلاً ۱۲ میلیون)
+ */
+export function formatCompactNumber(value: number): string {
+  if (Number.isNaN(value)) return "۰";
+
+  return new Intl.NumberFormat("fa-IR", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
+/**
  * تبدیل تاریخ یا بازه به فرمت YYYY-MM-DD مورد انتظار API
  */
 export function toApiDate(date: string | Date | dayjs.Dayjs): string {

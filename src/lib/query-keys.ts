@@ -14,6 +14,21 @@ export interface DateRangeParams {
   date_to: string;
 }
 
+export interface ReportFilterParams extends DateRangeParams {
+  account?: number;
+  category?: number;
+  type?: "INCOME" | "EXPENSE";
+}
+
+export interface DashboardReportParams extends ReportFilterParams {
+  previous_date_from?: string;
+  previous_date_to?: string;
+}
+
+export interface CashflowReportParams extends ReportFilterParams {
+  granularity?: "day" | "week" | "month";
+}
+
 export const queryKeys = {
   user: {
     all: ["user"] as const,
@@ -46,11 +61,11 @@ export const queryKeys = {
   },
   reports: {
     all: ["reports"] as const,
-    summary: (params: DateRangeParams) =>
+    dashboard: (params: DashboardReportParams) =>
+      [...queryKeys.reports.all, "dashboard", params] as const,
+    summary: (params: ReportFilterParams) =>
       [...queryKeys.reports.all, "summary", params] as const,
-    byCategory: (params: DateRangeParams) =>
-      [...queryKeys.reports.all, "by-category", params] as const,
-    cashflow: (params: DateRangeParams) =>
+    cashflow: (params: CashflowReportParams) =>
       [...queryKeys.reports.all, "cashflow", params] as const,
     accountBalances: (includeInactive?: boolean) =>
       [

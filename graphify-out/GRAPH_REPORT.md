@@ -1,25 +1,25 @@
-# Graph Report - spendly-frontend  (2026-12-08)
+# Graph Report - spendly-frontend  (2026-12-11)
 
 ## Corpus Check
-- 81 files · ~19,221 words
+- 95 files · ~26,174 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .css 1)
 
 ## Summary
-- 433 nodes · 1047 edges · 23 communities (17 shown, 6 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.88)
+- 542 nodes · 1398 edges · 24 communities (18 shown, 6 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d7f80b3f`
+- Built from commit: `e4956706`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Route Tree & Routing
+- routeTree.gen.ts
 - Auth UI & Forms
-- App Shell & Navigation
-- main.tsx
+- DashboardPage.tsx
+- App.tsx
 - Mantine UI Dependencies
 - TS App Compiler Config
 - CategoryFormModal.tsx
@@ -27,40 +27,41 @@
 - Build Dev Dependencies
 - Vite Build Tooling
 - AccountsPage.tsx
-- JalaliDatePicker.tsx
+- search.ts
 - Graphify Agent Workflow
 - .oxlintrc.json
 - Package Scripts
 - TS Config Root
 - Auth Token Storage
 - React Compiler Note
+- lucide-react
 - TransactionsPage.tsx
 - __root.tsx
-- dayjs.ts
+- graphify-guard.py
 
 ## God Nodes (most connected - your core abstractions)
-1. `@mantine/core` - 24 edges
-2. `@tanstack/react-router` - 20 edges
-3. `extractErrorMessage()` - 19 edges
-4. `compilerOptions` - 19 edges
-5. `TransactionsPage()` - 18 edges
-6. `react` - 18 edges
-7. `lucide-react` - 15 edges
-8. `compilerOptions` - 15 edges
-9. `TransactionType` - 13 edges
-10. `AccountsPage()` - 13 edges
+1. `@mantine/core` - 32 edges
+2. `extractErrorMessage()` - 24 edges
+3. `formatCurrency()` - 24 edges
+4. `@tanstack/react-router` - 24 edges
+5. `lucide-react` - 22 edges
+6. `TransactionType` - 20 edges
+7. `react` - 19 edges
+8. `compilerOptions` - 19 edges
+9. `TransactionsPage()` - 18 edges
+10. `DashboardPage()` - 17 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `UI` --references--> `formatCurrency()`  [INFERRED]
+  AGENTS.md → src/lib/format.ts
 - `React Logo` --conceptually_related_to--> `react`  [INFERRED]
   src/assets/react.svg → package.json
+- `State & caching` --references--> `requireAuthenticatedUser()`  [INFERRED]
+  AGENTS.md → src/features/auth/api/guards.ts
+- `API conventions` --references--> `formatCurrency()`  [INFERRED]
+  AGENTS.md → src/lib/format.ts
 - `Vite Logo` --conceptually_related_to--> `vite`  [INFERRED]
   src/assets/vite.svg → package.json
-- `App()` --references--> `Social Profile Icon Set`  [EXTRACTED]
-  src/App.tsx → public/icons.svg
-- `Purple Vite Bolt Favicon` --semantically_similar_to--> `Vite Logo`  [INFERRED] [semantically similar]
-  public/favicon.svg → src/assets/vite.svg
-- `Favicon Link` --references--> `Purple Vite Bolt Favicon`  [EXTRACTED]
-  index.html → public/favicon.svg
 
 ## Import Cycles
 - None detected.
@@ -70,27 +71,27 @@
 - **Vite Brand Assets** — src_assets_vite_svg_vite_logo, public_favicon_svg_vite_bolt_favicon, ref_vite [INFERRED 0.85]
 - **Vite Entry Bootstrap Flow** — index_html_vite_entry_document, index_html_root_mount_point, src_main, src_app_app [INFERRED 0.85]
 
-## Communities (23 total, 6 thin omitted)
+## Communities (24 total, 6 thin omitted)
 
-### Community 0 - "Route Tree & Routing"
+### Community 0 - "routeTree.gen.ts"
 Cohesion: 0.07
-Nodes (30): Route, Route, Route, Route, Route, Route, Route, Route (+22 more)
+Nodes (31): Route, Route, Route, Route, Route, Route, Route, Route (+23 more)
 
 ### Community 1 - "Auth UI & Forms"
-Cohesion: 0.11
-Nodes (36): @hookform/resolvers, @mantine/notifications, react-hook-form, @tanstack/react-router, useCompleteRegistration(), useGuestLogin(), useLogout(), useRequestOTP() (+28 more)
+Cohesion: 0.12
+Nodes (33): @hookform/resolvers, react-hook-form, @tanstack/react-router, useCompleteRegistration(), useGuestLogin(), useLogout(), useRequestOTP(), useUser() (+25 more)
 
-### Community 2 - "App Shell & Navigation"
-Cohesion: 0.11
-Nodes (23): lucide-react, @tanstack/react-query, AppHeader(), AppHeaderProps, MobileNavDrawer(), MobileNavDrawerProps, NAV_ITEMS, NavItem (+15 more)
+### Community 2 - "DashboardPage.tsx"
+Cohesion: 0.07
+Nodes (56): lucide-react, @mantine/charts, @mantine/core, BudgetProgressCard(), BudgetProgressCardProps, STATUS_STYLE, CashflowSection(), CashflowSectionProps (+48 more)
 
-### Community 3 - "main.tsx"
-Cohesion: 0.09
-Nodes (17): Favicon Link, Root Mount Point, Vite Entry HTML Document, react-dom@^19.2.8, Purple Vite Bolt Favicon, Social Icon Sprite, Social Profile Icon Set, react-dom (+9 more)
+### Community 3 - "App.tsx"
+Cohesion: 0.08
+Nodes (18): Favicon Link, Root Mount Point, Persian RTL Document Shell, Vite Entry HTML Document, react-dom@^19.2.8, Purple Vite Bolt Favicon, Social Icon Sprite, Social Profile Icon Set (+10 more)
 
 ### Community 4 - "Mantine UI Dependencies"
 Cohesion: 0.08
-Nodes (25): dependencies, axios@^1.20.0, dotenv@^18.0.4, @hookform/resolvers@^5.9.1, lucide-react@^1.48.0, @mantine/charts@^9.6.3, @mantine/core@^9.6.3, @mantine/hooks@^9.6.3 (+17 more)
+Nodes (25): dependencies, axios@^1.20.0, dayjs@^1.11.23, dotenv@^18.0.4, @hookform/resolvers@^5.9.1, jalali-plugin-dayjs@^1.1.4, lucide-react@^1.48.0, @mantine/charts@^9.6.3 (+17 more)
 
 ### Community 5 - "TS App Compiler Config"
 Cohesion: 0.10
@@ -98,7 +99,7 @@ Nodes (20): compilerOptions, allowArbitraryExtensions, allowImportingTsExtension
 
 ### Community 6 - "CategoryFormModal.tsx"
 Cohesion: 0.14
-Nodes (27): @mantine/core, react, EmptyState(), EmptyStateProps, PageHeader(), PageHeaderProps, useCreateCategory(), useDeactivateCategory() (+19 more)
+Nodes (23): useCreateCategory(), useDeactivateCategory(), useInvalidateCategoryData(), useUpdateCategory(), categoryApi, CategoryFormModal(), CategoryFormModalProps, TYPE_OPTIONS (+15 more)
 
 ### Community 7 - "TS Node Compiler Config"
 Cohesion: 0.12
@@ -113,12 +114,12 @@ Cohesion: 0.17
 Nodes (11): @tanstack/router-plugin@^1.168.40, typescript@~6.0.2, vite@^8.3.0, @vitejs/plugin-react@^6.1.1, React + TypeScript + Vite Template, @vitejs/plugin-react (Oxc), @vitejs/plugin-react-swc (SWC), @tanstack/router-plugin (+3 more)
 
 ### Community 10 - "AccountsPage.tsx"
-Cohesion: 0.23
-Nodes (18): useAccounts(), useCreateAccount(), useDeactivateAccount(), useInvalidateAccountData(), useSetDefaultAccount(), useUpdateAccount(), accountApi, AccountCard() (+10 more)
+Cohesion: 0.24
+Nodes (17): useAccounts(), useCreateAccount(), useDeactivateAccount(), useInvalidateAccountData(), useSetDefaultAccount(), useUpdateAccount(), accountApi, AccountCard() (+9 more)
 
-### Community 11 - "JalaliDatePicker.tsx"
-Cohesion: 0.15
-Nodes (29): JalaliCalendar(), JalaliCalendarProps, JalaliDatePicker(), JalaliDatePickerProps, JalaliDateRangePicker(), JalaliDateRangePickerProps, MonthView, PickerShell() (+21 more)
+### Community 11 - "search.ts"
+Cohesion: 0.10
+Nodes (45): dayjs, JalaliCalendar(), JalaliCalendarProps, JalaliDatePicker(), JalaliDatePickerProps, JalaliDateRangePicker(), JalaliDateRangePickerProps, MonthView (+37 more)
 
 ### Community 13 - ".oxlintrc.json"
 Cohesion: 0.20
@@ -128,37 +129,41 @@ Nodes (9): plugins, rules, react/only-export-components, react/rules-of-hooks, $
 Cohesion: 0.40
 Nodes (5): scripts, build, dev, lint, preview
 
+### Community 18 - "lucide-react"
+Cohesion: 0.09
+Nodes (26): Commands, Feature structure, graphify, Spendly Frontend, State & caching, UI, @tanstack/react-query@^5.104.0, @tanstack/react-query (+18 more)
+
 ### Community 21 - "TransactionsPage.tsx"
 Cohesion: 0.10
-Nodes (36): ConfirmDialog(), ConfirmDialogProps, useCategories(), useCreateTransaction(), useDeleteTransaction(), useInvalidateTransactionData(), useRestoreTransaction(), useTransactions() (+28 more)
+Nodes (44): API conventions, @mantine/hooks, @mantine/notifications, react, ConfirmDialog(), ConfirmDialogProps, EmptyState(), EmptyStateProps (+36 more)
 
 ### Community 22 - "__root.tsx"
-Cohesion: 0.25
-Nodes (7): Persian RTL Document Shell, @fontsource-variable/vazirmatn@^5.3.0, @tanstack/react-router-devtools@^1.167.2, @fontsource-variable/vazirmatn, @tanstack/react-router-devtools, RouterContext, theme
+Cohesion: 0.29
+Nodes (6): @fontsource-variable/vazirmatn@^5.3.0, @tanstack/react-router-devtools@^1.167.2, @fontsource-variable/vazirmatn, @tanstack/react-router-devtools, RouterContext, theme
 
-### Community 24 - "dayjs.ts"
-Cohesion: 0.40
-Nodes (4): dayjs@^1.11.23, jalali-plugin-dayjs@^1.1.4, dayjs, jalali-plugin-dayjs
+### Community 23 - "graphify-guard.py"
+Cohesion: 0.20
+Nodes (8): allow(), deny(), emit(), first_time(), graphify_root(), log(), main(), state_dir()
 
 ## Knowledge Gaps
-- **6 isolated node(s):** `Wiki Index Navigation`, `React Compiler`, `oxlint-tsgolint`, `@vitejs/plugin-react-swc (SWC)`, `Social Icon Sprite` (+1 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 129 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **6 isolated node(s):** `Wiki Index Navigation`, `oxlint-tsgolint`, `React Compiler`, `Social Icon Sprite`, `Isometric Layered Hero Illustration` (+1 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 162 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `CategoryFormModal.tsx` to `Auth UI & Forms`, `main.tsx`, `Mantine UI Dependencies`, `Build Dev Dependencies`, `Vite Build Tooling`, `AccountsPage.tsx`, `JalaliDatePicker.tsx`, `TransactionsPage.tsx`?**
-  _High betweenness centrality (0.110) - this node is a cross-community bridge._
-- **What connects `Wiki Index Navigation`, `React Compiler`, `oxlint-tsgolint` to the rest of the system?**
+- **Why does `@mantine/core` connect `DashboardPage.tsx` to `Auth UI & Forms`, `Mantine UI Dependencies`, `CategoryFormModal.tsx`, `Build Dev Dependencies`, `AccountsPage.tsx`, `search.ts`, `lucide-react`, `TransactionsPage.tsx`, `__root.tsx`?**
+  _High betweenness centrality (0.106) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `formatCurrency()` (e.g. with `API conventions` and `UI`) actually correct?**
+  _`formatCurrency()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `Wiki Index Navigation`, `oxlint-tsgolint`, `React Compiler` to the rest of the system?**
   _6 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Route Tree & Routing` be split into smaller, more focused modules?**
-  _Cohesion score 0.07396870554765292 - nodes in this community are weakly interconnected._
-- **Why does `@mantine/core` connect `CategoryFormModal.tsx` to `Auth UI & Forms`, `App Shell & Navigation`, `Mantine UI Dependencies`, `Build Dev Dependencies`, `AccountsPage.tsx`, `JalaliDatePicker.tsx`, `TransactionsPage.tsx`, `__root.tsx`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
+- **Should `routeTree.gen.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.07073170731707316 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `TransactionsPage.tsx` to `Auth UI & Forms`, `DashboardPage.tsx`, `App.tsx`, `Mantine UI Dependencies`, `CategoryFormModal.tsx`, `Build Dev Dependencies`, `Vite Build Tooling`, `AccountsPage.tsx`, `search.ts`?**
+  _High betweenness centrality (0.079) - this node is a cross-community bridge._
 - **Should `Auth UI & Forms` be split into smaller, more focused modules?**
-  _Cohesion score 0.10823311748381129 - nodes in this community are weakly interconnected._
-- **Why does `@tanstack/react-router` connect `Auth UI & Forms` to `Route Tree & Routing`, `App Shell & Navigation`, `main.tsx`, `Mantine UI Dependencies`, `CategoryFormModal.tsx`, `Build Dev Dependencies`, `AccountsPage.tsx`, `TransactionsPage.tsx`, `__root.tsx`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
-- **Should `App Shell & Navigation` be split into smaller, more focused modules?**
-  _Cohesion score 0.10953058321479374 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1184939091915836 - nodes in this community are weakly interconnected._
+- **Why does `@tanstack/react-router` connect `Auth UI & Forms` to `routeTree.gen.ts`, `DashboardPage.tsx`, `App.tsx`, `Mantine UI Dependencies`, `Build Dev Dependencies`, `AccountsPage.tsx`, `lucide-react`, `TransactionsPage.tsx`, `__root.tsx`?**
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._

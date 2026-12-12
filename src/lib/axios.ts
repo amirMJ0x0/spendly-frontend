@@ -51,7 +51,21 @@ apiClient.interceptors.response.use(
         return apiClient(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError);
-        // TODO: redirect to /login or clear auth state
+        const requestUrl =
+          typeof originalRequest.url === "string"
+            ? originalRequest.url.replace(/^\/+/, "")
+            : "";
+        const isAuthCheck = requestUrl.startsWith("auth/me");
+        if (
+          !isAuthCheck &&
+          typeof window !== "undefined" &&
+          !window.location.pathname.startsWith("/auth/")
+        ) {
+          const redirectTo = `${window.location.pathname}${window.location.search}`;
+          window.location.assign(
+            `/auth/login?redirect=${encodeURIComponent(redirectTo)}`,
+          );
+        }
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
