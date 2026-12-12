@@ -5,6 +5,9 @@ export {
   useRequestOTP,
   useVerifyOTP,
   useCompleteRegistration,
+  useUpdateProfile,
+  useUpdateProfileImage,
+  useRemoveProfileImage,
   useLogout,
 } from "./api/hooks";
 export { useRegistrationStore } from "./store/registration.store";

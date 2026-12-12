@@ -84,7 +84,16 @@ export interface CompleteRegistrationResponse {
 // ─────────────────────────────────────────────
 // Logout / Me
 // ─────────────────────────────────────────────
-
 export interface LogoutResponse {
   message: string;
+}
+
+/** فقط نام نمایشی از طریق `auth/me/` قابل تغییر است */
+export interface UpdateCurrentUserPayload {
+  full_name: string;
+}
+
+/** پاسخ `auth/me/profile-image/` */
+export interface ProfileImage {
+  profile_picture: string | null;
 }

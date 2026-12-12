@@ -11,6 +11,8 @@ import type {
   CurrentUser,
   GuestLoginResponse,
   LogoutResponse,
+  UpdateCurrentUserPayload,
+  ProfileImage,
 } from "../types";
 
 // ─────────────────────────────────────────────
@@ -67,6 +69,39 @@ export const useCompleteRegistration = () => {
     mutationFn: authApi.completeRegistration,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.user.me() });
+    },
+  });
+};
+
+export const useUpdateProfile = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<CurrentUser, Error, UpdateCurrentUserPayload>({
+    mutationFn: authApi.updateMe,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.user.all });
+    },
+  });
+};
+
+export const useUpdateProfileImage = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<ProfileImage, Error, File>({
+    mutationFn: authApi.updateProfileImage,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.user.all });
+    },
+  });
+};
+
+export const useRemoveProfileImage = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, Error, void>({
+    mutationFn: authApi.removeProfileImage,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.user.all });
     },
   });
 };

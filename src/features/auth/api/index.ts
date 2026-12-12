@@ -9,6 +9,8 @@ import type {
   CurrentUser,
   LogoutResponse,
   GuestLoginResponse,
+  UpdateCurrentUserPayload,
+  ProfileImage,
 } from "../types";
 
 export const authApi = {
@@ -53,6 +55,27 @@ export const authApi = {
   getMe: async () => {
     const { data } = await apiClient.get<CurrentUser>("auth/me/");
     return data;
+  },
+
+  updateMe: async (payload: UpdateCurrentUserPayload) => {
+    const { data } = await apiClient.patch<CurrentUser>("auth/me/", payload);
+    return data;
+  },
+
+  updateProfileImage: async (file: File) => {
+    const formData = new FormData();
+    formData.append("profile_picture", file);
+
+    const { data } = await apiClient.patch<ProfileImage>(
+      "auth/me/profile-image/",
+      formData,
+      { headers: { "Content-Type": "multipart/form-data" } },
+    );
+    return data;
+  },
+
+  removeProfileImage: async () => {
+    await apiClient.delete("auth/me/profile-image/");
   },
 
   logout: async () => {
