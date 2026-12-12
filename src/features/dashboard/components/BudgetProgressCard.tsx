@@ -3,26 +3,16 @@ import { Badge, Progress, Skeleton, Text } from "@mantine/core";
 import { ArrowLeft, PiggyBank } from "lucide-react";
 import {
   ReportCard,
+  STATUS_STYLE,
   type BudgetProgressReport,
-  type BudgetStatus,
 } from "@/features/reports";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, formatPercentValue } from "@/lib/format";
 import { formatJalaliMonthLabel, toJalaliDate } from "@/lib/jalali";
-import { formatPercentValue } from "../utils/search";
 
 interface BudgetProgressCardProps {
   budgets?: BudgetProgressReport;
   pending: boolean;
 }
-
-const STATUS_STYLE: Record<
-  BudgetStatus,
-  { label: string; badgeColor: string; barColor: string }
-> = {
-  OK: { label: "مناسب", badgeColor: "teal", barColor: "teal.6" },
-  WARNING: { label: "هشدار", badgeColor: "yellow", barColor: "yellow.6" },
-  EXCEEDED: { label: "تجاوز از بودجه", badgeColor: "red", barColor: "red.6" },
-};
 
 function formatBudgetMonth(iso: string): string {
   const parts = toJalaliDate(iso);
@@ -35,6 +25,7 @@ export function BudgetProgressCard({
 }: BudgetProgressCardProps) {
   const rows = budgets?.results ?? [];
   const monthLabel = budgets?.month ? formatBudgetMonth(budgets.month) : undefined;
+  const budgetSearch = budgets?.month ? { month: budgets.month } : {};
 
   return (
     <ReportCard
@@ -43,6 +34,7 @@ export function BudgetProgressCard({
       action={
         <Link
           to="/budgets"
+          search={budgetSearch}
           className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700"
         >
           مدیریت بودجه‌ها
@@ -64,6 +56,7 @@ export function BudgetProgressCard({
           </Text>
           <Link
             to="/budgets"
+            search={budgetSearch}
             className="text-xs font-semibold text-blue-600 hover:text-blue-700"
           >
             تعریف بودجه

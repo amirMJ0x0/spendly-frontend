@@ -9,8 +9,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { SummaryReport } from "@/features/reports";
-import { formatCurrency } from "@/lib/format";
-import { formatPercentValue, percentChange } from "../utils/search";
+import { formatCurrency, formatPercentValue } from "@/lib/format";
+import { percentChange } from "../utils/search";
 
 interface SummaryCardsProps {
   current?: SummaryReport;

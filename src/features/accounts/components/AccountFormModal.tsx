@@ -5,12 +5,12 @@ import {
   Button,
   Group,
   Modal,
-  NumberInput,
   Stack,
   Switch,
   TextInput,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
+import { AmountInput } from "@/components/ui/AmountInput";
 import { extractErrorMessage } from "@/lib/errors";
 import { applyFieldErrors } from "@/lib/form-errors";
 import { accountSchema, type AccountFormInput } from "../schemas";
@@ -114,7 +114,7 @@ export function AccountFormModal({
             control={form.control}
             name="initial_balance"
             render={({ field, fieldState }) => (
-              <NumberInput
+              <AmountInput
                 label="موجودی اولیه (تومان)"
                 placeholder="مثلاً ۵۰۰٬۰۰۰"
                 thousandSeparator=","

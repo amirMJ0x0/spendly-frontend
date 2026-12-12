@@ -6,4 +6,5 @@ export {
   useCashflowReport,
 } from "./api/hooks";
 export { reportApi } from "./api";
+export { STATUS_STYLE } from "./constants";
 export * from "./types";

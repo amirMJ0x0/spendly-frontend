@@ -38,10 +38,22 @@ const JALALI_WEEKDAY_NAMES = [
 ] as const;
 
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const PERSIAN_OR_ARABIC_DIGITS = /[۰-۹٠-٩]/g;
 
 /** Convert Latin digits in a string to Persian digits. */
 export function toPersianDigits(value: string | number): string {
   return String(value).replace(/[0-9]/g, (digit) => PERSIAN_DIGITS[Number(digit)]);
+}
+
+/** Convert Persian (۰-۹) and Arabic-Indic (٠-٩) digits and separators to ASCII. */
+export function toEnglishDigits(value: string): string {
+  return value
+    .replace(PERSIAN_OR_ARABIC_DIGITS, (ch) => {
+      const code = ch.charCodeAt(0);
+      return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
+    })
+    .replace(/٬/g, ",")
+    .replace(/٫/g, ".");
 }
 
 const pad = (value: number) => String(value).padStart(2, "0");

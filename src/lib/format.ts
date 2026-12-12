@@ -1,4 +1,5 @@
 import dayjs from "./dayjs";
+import { toPersianDigits } from "./jalali";
 
 /**
  * فرمت کردن مبلغ عددی با جداکننده هزارگان به سبک فارسی
@@ -34,6 +35,17 @@ export function formatCompactNumber(value: number): string {
     notation: "compact",
     maximumFractionDigits: 1,
   }).format(value);
+}
+
+/**
+ * فرمت کردن درصد با ارقام فارسی
+ */
+export function formatPercentValue(value: number): string {
+  const rounded =
+    Math.abs(value) >= 10
+      ? Math.round(value)
+      : Math.round(value * 10) / 10;
+  return `${toPersianDigits(rounded)}٪`;
 }
 
 /**

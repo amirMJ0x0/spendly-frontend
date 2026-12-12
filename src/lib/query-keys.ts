@@ -73,6 +73,8 @@ export const queryKeys = {
         "account-balances",
         { includeInactive: Boolean(includeInactive) },
       ] as const,
+    budgetProgress: (month: string) =>
+      [...queryKeys.reports.all, "budget-progress", month] as const,
   },
   notifications: {
     all: ["notifications"] as const,

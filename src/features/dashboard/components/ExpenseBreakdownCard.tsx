@@ -1,9 +1,12 @@
 import { DonutChart } from "@mantine/charts";
 import { Skeleton, Text } from "@mantine/core";
 import { ReportCard, type SpendingBreakdownRow } from "@/features/reports";
-import { formatCompactNumber, formatCurrency } from "@/lib/format";
+import {
+  formatCompactNumber,
+  formatCurrency,
+  formatPercentValue,
+} from "@/lib/format";
 import { toPersianDigits } from "@/lib/jalali";
-import { formatPercentValue } from "../utils/search";
 
 interface ExpenseBreakdownCardProps {
   rows: SpendingBreakdownRow[];

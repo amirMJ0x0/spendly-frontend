@@ -8,7 +8,6 @@ import {
   Button,
   Group,
   Modal,
-  NumberInput,
   SegmentedControl,
   Select,
   SimpleGrid,
@@ -19,6 +18,7 @@ import {
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useNavigate } from "@tanstack/react-router";
+import { AmountInput } from "@/components/ui/AmountInput";
 import { JalaliDatePicker } from "@/components/ui/JalaliDatePicker";
 import { useAccounts } from "@/features/accounts/api/hooks";
 import { useCategories } from "@/features/categories/api/hooks";
@@ -193,7 +193,7 @@ export function TransactionFormModal({
             control={form.control}
             name="amount"
             render={({ field, fieldState }) => (
-              <NumberInput
+              <AmountInput
                 label="مبلغ"
                 placeholder="۰"
                 style={{ fontWeight: 500 }}

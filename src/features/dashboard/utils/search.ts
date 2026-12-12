@@ -172,14 +172,6 @@ export function percentChange(current: number, previous: number): number | null 
   return ((current - previous) / Math.abs(previous)) * 100;
 }
 
-export function formatPercentValue(value: number): string {
-  const rounded =
-    Math.abs(value) >= 10
-      ? Math.round(value)
-      : Math.round(value * 10) / 10;
-  return `${toPersianDigits(rounded)}٪`;
-}
-
 export interface ReportErrorDetails {
   isForbidden: boolean;
   message: string;
