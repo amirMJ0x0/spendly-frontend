@@ -1,4 +1,4 @@
-import { createElement, useCallback, useEffect, useRef } from "react";
+import { createElement, useEffect } from "react";
 import {
   keepPreviousData,
   useMutation,
@@ -285,59 +285,35 @@ function parseNotificationEvent(data: unknown): Notification | null {
 }
 
 /**
- * Opens one `EventSource` while the app is authenticated.
- * The browser sends the `access_token` HttpOnly cookie automatically.
+ * Opens one `EventSource` while the app is authenticated, and reopens it
+ * after a growing delay when it closes. The browser sends the `access_token`
+ * HttpOnly cookie automatically. A close is not a logout.
  */
-export const useNotificationStream = (enabled = true) => {
+export const useNotificationStream = () => {
   const queryClient = useQueryClient();
-  const disconnectRef = useRef<() => void>(() => {});
 
   useEffect(() => {
-    if (!enabled || typeof window === "undefined" || typeof EventSource === "undefined") {
-      return;
-    }
-
     let source: EventSource | null = null;
-    let disposed = false;
     let retryTimer: number | null = null;
     let settleTimer: number | null = null;
     let attempt = 0;
-
-    const clearRetry = () => {
-      if (retryTimer !== null) {
-        window.clearTimeout(retryTimer);
-        retryTimer = null;
-      }
-    };
+    let disposed = false;
 
     const clearSettle = () => {
-      if (settleTimer !== null) {
-        window.clearTimeout(settleTimer);
-        settleTimer = null;
-      }
+      window.clearTimeout(settleTimer ?? undefined);
+      settleTimer = null;
     };
 
-    /** Wait a growing delay, then try again. No token work here. */
-    const scheduleReconnect = () => {
-      if (disposed) return;
-      clearRetry();
-      const delay = Math.min(RETRY_BASE_DELAY * 2 ** attempt, RETRY_MAX_DELAY);
-      attempt += 1;
-      retryTimer = window.setTimeout(() => {
-        retryTimer = null;
-        connect();
-      }, delay);
-    };
-
-    function connect() {
+    const connect = () => {
       if (disposed) return;
 
-      source = new EventSource(notificationsStreamUrl, {
+      const current = new EventSource(notificationsStreamUrl, {
         withCredentials: true,
       });
+      source = current;
 
-      source.onopen = () => {
-        // Reset the backoff only if the stream stays up.
+      current.onopen = () => {
+        // Reset the backoff only if the new stream stays up.
         clearSettle();
         settleTimer = window.setTimeout(() => {
           settleTimer = null;
@@ -345,7 +321,7 @@ export const useNotificationStream = (enabled = true) => {
         }, STREAM_SETTLE_DELAY);
       };
 
-      source.addEventListener("notification", (event) => {
+      current.addEventListener("notification", (event) => {
         const notification = parseNotificationEvent(
           (event as MessageEvent<string>).data,
         );
@@ -355,45 +331,38 @@ export const useNotificationStream = (enabled = true) => {
         if (isNew) showLiveNotificationToast(notification);
       });
 
-      source.addEventListener("resync", () => {
+      current.addEventListener("resync", () => {
         // `Last-Event-ID` replay was unavailable: refetch both resources.
         queryClient.invalidateQueries({
           queryKey: queryKeys.notifications.all,
         });
       });
 
-      source.onerror = () => {
-        // CONNECTING means the browser reconnects on its own.
-        if (disposed || !source) return;
-        if (source.readyState !== EventSource.CLOSED) return;
+      current.onerror = () => {
+        // CONNECTING means the browser retries on its own.
+        if (disposed || current.readyState !== EventSource.CLOSED) return;
 
-        source.close();
-        source = null;
+        current.close();
+        if (source === current) source = null;
         clearSettle();
+        if (retryTimer !== null) return;
 
-        // A close is not a logout. Retrying after a delay also stops a
-        // failing stream from looping fast.
-        scheduleReconnect();
+        retryTimer = window.setTimeout(() => {
+          retryTimer = null;
+          connect();
+        }, Math.min(RETRY_BASE_DELAY * 2 ** attempt, RETRY_MAX_DELAY));
+        attempt += 1;
       };
-    }
+    };
 
     connect();
 
-    const disconnect = () => {
+    return () => {
       disposed = true;
-      clearRetry();
+      window.clearTimeout(retryTimer ?? undefined);
       clearSettle();
       source?.close();
       source = null;
     };
-    disconnectRef.current = disconnect;
-
-    return disconnect;
-  }, [enabled, queryClient]);
-
-  const disconnect = useCallback(() => {
-    disconnectRef.current();
-  }, []);
-
-  return { disconnect };
+  }, [queryClient]);
 };

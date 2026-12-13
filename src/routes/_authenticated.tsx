@@ -15,7 +15,6 @@ import { AppHeader } from "@/components/layout/AppHeader";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 import {
   useNotificationStream,
-  useNotifications,
   useUnreadNotificationsCount,
 } from "@/features/notifications";
 import { apiClient } from "../lib/axios";
@@ -45,12 +44,10 @@ function AuthenticatedLayout() {
 
   const { data: unreadData } = useUnreadNotificationsCount();
 
-  // Initial page of notifications, then keep the list live over SSE.
-  useNotifications({ page: 1, page_size: 20 });
-  const { disconnect } = useNotificationStream();
+  // Keep notifications live while the layout is mounted.
+  useNotificationStream();
 
   const handleLogout = async () => {
-    disconnect();
     try {
       await apiClient.post("/auth/logout/");
     } finally {

@@ -78,7 +78,7 @@ export function NotificationsMenu({ unreadCount }: NotificationsMenuProps) {
           color="darkgray"
           size="lg"
           radius="md"
-          className="relative overflow-visible"
+          className="relative overflow-visible!"
           aria-label={
             unreadCount > 0
               ? `اعلان‌ها، ${unreadCount} خوانده‌نشده`
@@ -88,7 +88,7 @@ export function NotificationsMenu({ unreadCount }: NotificationsMenuProps) {
         >
           <Bell size={18} />
           {unreadCount > 0 && (
-            <span className="pointer-events-none absolute -top-1.5 -end-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white shadow-sm">
+            <span className="pointer-events-none absolute -top-1.5 -inset-e-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white shadow-sm">
               {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           )}
@@ -130,7 +130,11 @@ export function NotificationsMenu({ unreadCount }: NotificationsMenuProps) {
               <Text size="xs" c="red">
                 دریافت اعلان‌ها ناموفق بود.
               </Text>
-              <Button size="compact-xs" variant="light" onClick={() => refetch()}>
+              <Button
+                size="compact-xs"
+                variant="light"
+                onClick={() => refetch()}
+              >
                 تلاش دوباره
               </Button>
             </Stack>
@@ -150,7 +154,9 @@ export function NotificationsMenu({ unreadCount }: NotificationsMenuProps) {
                     key={item.id}
                     notification={item}
                     onMarkRead={handleMarkRead}
-                    markingRead={markRead.isPending && markRead.variables === item.id}
+                    markingRead={
+                      markRead.isPending && markRead.variables === item.id
+                    }
                   />
                 ))}
               </Stack>

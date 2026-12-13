@@ -9,15 +9,15 @@ import type {
 
 /**
  * Same-origin API path (`/api/…`). `EventSource` cannot use the axios instance,
- * so it needs a full URL path. It must stay same-origin: the httpOnly auth
- * cookies belong to this origin and are not sent to another host.
+ * so it needs a full URL. It must stay same-origin: the httpOnly auth cookies
+ * belong to this origin and are not sent to another host.
  */
 const API_BASE_URL = String(apiClient.defaults.baseURL ?? "/api").replace(
-  /\/?$/,
-  "/",
+  /\/+$/,
+  "",
 );
 
-export const notificationsStreamUrl = `${API_BASE_URL}notifications/stream/`;
+export const notificationsStreamUrl = `${API_BASE_URL}/notifications/stream/`;
 
 export const notificationApi = {
   list: async (params: NotificationsListParams = {}) => {
