@@ -1,19 +1,16 @@
 import {
-  ActionIcon,
   Avatar,
-  Badge,
   Burger,
   Group,
-  Indicator,
   Menu,
-  Popover,
   Text,
   UnstyledButton,
 } from "@mantine/core";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Bell, ChevronDown, CreditCard, LogOut, Settings } from "lucide-react";
+import { ChevronDown, CreditCard, LogOut, Settings } from "lucide-react";
 import { NAV_ITEMS } from "./navigation";
 import type { CurrentUser } from "@/features/auth/types";
+import { NotificationsMenu } from "@/features/notifications";
 
 interface AppHeaderProps {
   currentPath: string;
@@ -93,40 +90,7 @@ export function AppHeader({
 
         {/* اعلان‌ها و منوی کاربر */}
         <Group gap="sm">
-          <Popover width={320} position="bottom-end" shadow="md" withArrow>
-            <Popover.Target>
-              <ActionIcon
-                variant="outline"
-                color="darkgray"
-                size="lg"
-                radius="md"
-                aria-label="اعلان‌ها"
-              >
-                <Indicator
-                  inline
-                  label={unreadCount > 0 ? unreadCount : undefined}
-                  disabled={unreadCount === 0}
-                  size={16}
-                  color="red"
-                >
-                  <Bell size={18} />
-                </Indicator>
-              </ActionIcon>
-            </Popover.Target>
-            <Popover.Dropdown>
-              <Group justify="space-between" mb="xs">
-                <Text size="sm" fw={700}>
-                  اعلان‌ها
-                </Text>
-                <Badge size="xs" variant="light" color="blue">
-                  {unreadCount} خوانده‌نشده
-                </Badge>
-              </Group>
-              <Text size="xs" c="dimmed">
-                مدیریت کامل اعلان‌ها در گام‌های بعدی به این بخش متصل می‌شود.
-              </Text>
-            </Popover.Dropdown>
-          </Popover>
+          <NotificationsMenu unreadCount={unreadCount} />
 
           <Menu shadow="md" width={210} position="bottom-end">
             <Menu.Target>

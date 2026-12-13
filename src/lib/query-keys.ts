@@ -29,6 +29,11 @@ export interface CashflowReportParams extends ReportFilterParams {
   granularity?: "day" | "week" | "month";
 }
 
+export interface NotificationsListParams {
+  page?: number;
+  page_size?: number;
+}
+
 export const queryKeys = {
   user: {
     all: ["user"] as const,
@@ -78,7 +83,8 @@ export const queryKeys = {
   },
   notifications: {
     all: ["notifications"] as const,
-    list: () => [...queryKeys.notifications.all, "list"] as const,
+    list: (params?: NotificationsListParams) =>
+      [...queryKeys.notifications.all, "list", params ?? {}] as const,
     unreadCount: () =>
       [...queryKeys.notifications.all, "unread-count"] as const,
   },

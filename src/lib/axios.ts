@@ -8,6 +8,29 @@ export const apiClient = axios.create({
   withCredentials: true, // Required to send/receive HTTP-only cookies
 });
 
+/**
+ * Refresh the session from the httpOnly refresh cookie.
+ * Shared by the axios interceptor and the SSE stream reconnect logic.
+ */
+export async function refreshAccessToken(): Promise<void> {
+  await axios.post(
+    `${apiClient.defaults.baseURL}/auth/token/refresh/`,
+    {},
+    { withCredentials: true },
+  );
+}
+
+/** Send the user to the login page, keeping the current location for later. */
+export function redirectToLogin(): void {
+  if (typeof window === "undefined") return;
+  if (window.location.pathname.startsWith("/auth/")) return;
+
+  const redirectTo = `${window.location.pathname}${window.location.search}`;
+  window.location.assign(
+    `/auth/login?redirect=${encodeURIComponent(redirectTo)}`,
+  );
+}
+
 let isRefreshing = false;
 let failedQueue: Array<{
   resolve: (value: unknown) => void;
@@ -42,11 +65,7 @@ apiClient.interceptors.response.use(
       try {
         // Refresh token is stored in an httpOnly cookie;
         // the browser sends it automatically.
-        await axios.post(
-          `${apiClient.defaults.baseURL}/auth/token/refresh/`,
-          {},
-          { withCredentials: true },
-        );
+        await refreshAccessToken();
         processQueue(null);
         return apiClient(originalRequest);
       } catch (refreshError) {
@@ -56,16 +75,7 @@ apiClient.interceptors.response.use(
             ? originalRequest.url.replace(/^\/+/, "")
             : "";
         const isAuthCheck = requestUrl.startsWith("auth/me");
-        if (
-          !isAuthCheck &&
-          typeof window !== "undefined" &&
-          !window.location.pathname.startsWith("/auth/")
-        ) {
-          const redirectTo = `${window.location.pathname}${window.location.search}`;
-          window.location.assign(
-            `/auth/login?redirect=${encodeURIComponent(redirectTo)}`,
-          );
-        }
+        if (!isAuthCheck) redirectToLogin();
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

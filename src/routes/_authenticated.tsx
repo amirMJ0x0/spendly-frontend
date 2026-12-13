@@ -13,16 +13,13 @@ import {
 } from "../features/auth/api/guards";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
-import type { UnreadCountResponse } from "@/components/layout/types";
+import {
+  useNotificationStream,
+  useNotifications,
+  useUnreadNotificationsCount,
+} from "@/features/notifications";
 import { apiClient } from "../lib/axios";
 import { queryKeys } from "../lib/query-keys";
-
-async function fetchUnreadNotificationsCount(): Promise<UnreadCountResponse> {
-  const { data } = await apiClient.get<UnreadCountResponse>(
-    "/notifications/unread-count/",
-  );
-  return data;
-}
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context, location }) => {
@@ -46,12 +43,14 @@ function AuthenticatedLayout() {
     queryFn: fetchCurrentUser,
   });
 
-  const { data: unreadData } = useQuery({
-    queryKey: queryKeys.notifications.unreadCount(),
-    queryFn: fetchUnreadNotificationsCount,
-  });
+  const { data: unreadData } = useUnreadNotificationsCount();
+
+  // Initial page of notifications, then keep the list live over SSE.
+  useNotifications({ page: 1, page_size: 20 });
+  const { disconnect } = useNotificationStream();
 
   const handleLogout = async () => {
+    disconnect();
     try {
       await apiClient.post("/auth/logout/");
     } finally {
