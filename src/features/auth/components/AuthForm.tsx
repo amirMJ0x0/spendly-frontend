@@ -9,10 +9,11 @@ import {
   Text,
   PinInput,
   Stack,
+  Divider,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useNavigate } from "@tanstack/react-router";
-import { Mail, KeyRound } from "lucide-react";
+import { Mail, KeyRound, Wallet, ArrowRight } from "lucide-react";
 import {
   requestOTPSchema,
   verifyOTPSchema,
@@ -129,25 +130,36 @@ export function AuthForm() {
 
   return (
     <Paper
-      radius="md"
-      p="lg"
+      radius="xl"
+      p={{ base: "lg", sm: "xl" }}
       withBorder
-      style={{ minWidth: 400, maxWidth: 520, width: "100%", margin: "0 auto" }}
+      className="w-full max-w-[440px] mx-auto border-slate-200/80 bg-white shadow-sm"
     >
-      <Title order={2} ta="center" mb="xs">
-        {step === "email" ? "ورود به  Spendly" : "لطفا ایمیل خود را چک کنید"}
-      </Title>
-      <Text c="dimmed" size="sm" ta="center" mb="xl">
-        {step === "email"
-          ? "لطفا ایمیل خود را برای دریافت کد تایید وارد کنید"
-          : `ما یک کد ۶ به  ${targetEmail} ارسال کردیم!`}
-      </Text>
+      <Stack gap="xs" align="center" mb="lg">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 ring-1 ring-blue-100">
+          <Wallet size={24} />
+        </div>
+        <Title order={2} ta="center" className="text-xl sm:text-2xl font-bold text-slate-900">
+          {step === "email" ? "ورود به Spendly" : "تایید ایمیل"}
+        </Title>
+        <Text c="dimmed" size="sm" ta="center" className="max-w-[320px] leading-relaxed">
+          {step === "email"
+            ? "برای ورود یا ساخت حساب، ایمیل خود را وارد کنید"
+            : `کد تایید ۶ رقمی به ${targetEmail} ارسال شد`}
+        </Text>
+      </Stack>
 
       {step === "email" ? (
-        <div>
+        <Stack gap="md">
           <form onSubmit={emailForm.handleSubmit(handleSendOTP)}>
-            <Stack>
+            <Stack gap="md">
               <TextInput
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                dir="ltr"
+                size="md"
+                radius="md"
                 placeholder="you@example.com"
                 leftSection={<Mail size={16} />}
                 {...emailForm.register("email")}
@@ -157,38 +169,49 @@ export function AuthForm() {
                 type="submit"
                 loading={requestOTPMutation.isPending}
                 fullWidth
+                size="md"
+                radius="md"
                 variant="gradient"
+                gradient={{ from: "blue.6", to: "indigo.6", deg: 135 }}
               >
                 ارسال کد تایید
               </Button>
             </Stack>
           </form>
-          <div className="mt-2">
-            <Button
-              variant="transparent"
-              onClick={handleGuestLogin}
-              fullWidth
-              className="!m-2"
-            >
-              ورود به عنوان مهمان
-            </Button>
-          </div>
-        </div>
+
+          <Divider label="یا" labelPosition="center" color="gray.3" />
+
+          <Button
+            variant="light"
+            color="gray"
+            size="md"
+            radius="md"
+            onClick={handleGuestLogin}
+            loading={guestLoginMutation.isPending}
+            fullWidth
+          >
+            ورود به عنوان مهمان
+          </Button>
+        </Stack>
       ) : (
         <form onSubmit={otpForm.handleSubmit(handleVerifyOTP)}>
-          <Stack align="center">
-            <PinInput
-              length={6}
-              oneTimeCode
-              inputType="tel"
-              inputMode="numeric"
-              size="lg"
-              onChange={(val) => otpForm.setValue("code", val)}
-              error={!!otpForm.formState.errors.code}
-              aria-label="One-time code"
-            />
+          <Stack align="center" gap="md">
+            <div dir="ltr" className="w-full flex justify-center">
+              <PinInput
+                length={6}
+                oneTimeCode
+                inputType="tel"
+                inputMode="numeric"
+                size="md"
+                radius="md"
+                autoFocus
+                onChange={(val) => otpForm.setValue("code", val)}
+                error={!!otpForm.formState.errors.code}
+                aria-label="One-time code"
+              />
+            </div>
             {otpForm.formState.errors.code && (
-              <Text c="red" size="xs">
+              <Text c="red" size="xs" ta="center">
                 {otpForm.formState.errors.code.message}
               </Text>
             )}
@@ -196,8 +219,11 @@ export function AuthForm() {
               type="submit"
               loading={verifyOTPMutation.isPending}
               fullWidth
+              size="md"
+              radius="md"
               variant="gradient"
-              mt="md"
+              gradient={{ from: "blue.6", to: "indigo.6", deg: 135 }}
+              mt="xs"
               leftSection={<KeyRound size={16} />}
             >
               تایید کد و ورود
@@ -205,7 +231,9 @@ export function AuthForm() {
             <Button
               variant="subtle"
               color="gray"
-              size="xs"
+              size="sm"
+              radius="md"
+              rightSection={<ArrowRight size={14} />}
               onClick={() => {
                 setStep("email");
                 otpForm.reset();

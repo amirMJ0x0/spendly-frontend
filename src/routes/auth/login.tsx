@@ -10,6 +10,8 @@ function LoginPage() {
   return (
     <Container
       size="xs"
+      px={{ base: "md", sm: "lg" }}
+      py="xl"
       style={{ flex: 1, display: "flex", alignItems: "center" }}
     >
       <Center style={{ width: "100%" }}>

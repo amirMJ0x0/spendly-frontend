@@ -72,10 +72,10 @@
     "semantic_hash": ""
   },
   "src/features/auth/components/AuthForm.tsx": {
-    "mtime": 1790715074.7523808,
-    "seen": 1796142707.5958688,
-    "ast_hash": "04f982cd6e0374568c9a9c532826bf80",
-    "semantic_hash": "04f982cd6e0374568c9a9c532826bf80"
+    "mtime": 1797175146.28723,
+    "seen": 1797175164.429406,
+    "ast_hash": "ffa9c28d8155a5f6b3dfc79a64158ac8",
+    "semantic_hash": ""
   },
   "src/features/auth/components/CompleteRegistrationForm.tsx": {
     "mtime": 1790715254.4348335,
@@ -210,10 +210,10 @@
     "semantic_hash": "d29555e7a564d5a2664937945f4c5048"
   },
   "src/routes/auth/login.tsx": {
-    "mtime": 1790709520.1049187,
-    "seen": 1796142707.595895,
-    "ast_hash": "802839e5054a2298ae79c48dd4b32e1d",
-    "semantic_hash": "802839e5054a2298ae79c48dd4b32e1d"
+    "mtime": 1797175146.1859727,
+    "seen": 1797175164.4295318,
+    "ast_hash": "bc2c5ac74597da08517bd10934c12f71",
+    "semantic_hash": ""
   },
   "src/vite-env.d.ts": {
     "mtime": 1796468601.631897,
