@@ -1,0 +1,14 @@
+# Add this service to your existing backend docker-compose.yml
+# (or run with: docker compose -f docker-compose.yml -f docker-compose.frontend.yml up -d --build)
+#
+# Adjust `build.context` and `networks` to match your server directory layout and compose network name.
+
+services:
+  frontend:
+    build:
+      context: ../spendly-frontend
+      dockerfile: Dockerfile
+    container_name: spendly-frontend
+    restart: unless-stopped
+    networks:
+      - spendly-network # Replace with your existing backend compose network name

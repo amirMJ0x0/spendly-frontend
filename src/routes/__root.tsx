@@ -1,5 +1,5 @@
+import { lazy, Suspense } from "react";
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
-import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import {
   DirectionProvider,
@@ -23,6 +23,14 @@ const theme = createTheme({
   },
 });
 
+const TanStackRouterDevtools = import.meta.env.DEV
+  ? lazy(() =>
+      import("@tanstack/react-router-devtools").then((res) => ({
+        default: res.TanStackRouterDevtools,
+      })),
+    )
+  : null;
+
 export const Route = createRootRouteWithContext<RouterContext>()({
   component: () => (
     <DirectionProvider initialDirection="rtl">
@@ -37,7 +45,11 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         >
           <Outlet />
         </main>
-        <TanStackRouterDevtools />
+        {TanStackRouterDevtools && (
+          <Suspense fallback={null}>
+            <TanStackRouterDevtools />
+          </Suspense>
+        )}
       </MantineProvider>
     </DirectionProvider>
   ),
