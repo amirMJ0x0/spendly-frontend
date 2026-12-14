@@ -13,7 +13,7 @@ COPY src ./src
 RUN npm run build
 
 # Stage 2: Serve static assets with Nginx
-FROM nginx:1.27-alpine AS runner
+FROM nginx:alpine AS runner
 
 RUN rm -rf /usr/share/nginx/html/*
 
