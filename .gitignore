@@ -15,6 +15,7 @@ dist-ssr
 # Vite env overrides (.env holds non-secret dev defaults and stays tracked)
 .env.local
 .env.*.local
+.env
 
 # Local tooling state
 .tanstack/
